@@ -109,12 +109,15 @@ API 목록 화면(Swagger UI) 주소는 `http://localhost:8080/swagger-ui.html`�
 |---|---|
 | DB (dev·운영) | `DB_URL` `DB_USERNAME` `DB_PASSWORD` |
 | 로그인 토큰 | `JWT_SECRET` |
+| 개발 로그인 잠금 (dev, 선택) | `DEV_LOGIN_KEY` |
 | 구글 로그인 | `GOOGLE_CLIENT_ID` |
 | 애플 로그인 | `APPLE_BUNDLE_ID` `APPLE_SERVICE_ID` `APPLE_REDIRECT_URI` `APPLE_TEAM_ID` `APPLE_KEY_ID` `APPLE_PRIVATE_KEY` |
 | 사진 저장소 | `STORAGE_BUCKET_NAME` `STORAGE_PUBLIC_BASE_URL` `STORAGE_ENDPOINT` `STORAGE_ACCESS_KEY` `STORAGE_SECRET_KEY` |
 | 푸시 | `FIREBASE_CREDENTIALS_PATH` 또는 `FIREBASE_CREDENTIALS_BASE64` |
 
-`JWT_SECRET`은 로컬에서만 개발용 기본값을 써요. dev와 운영 환경에서는 꼭 넣어야 해요.
+`JWT_SECRET`은 로컬에서만 개발용 기본값을 써요. 그 밖의 환경에서는 32바이트 이상 값을 넣지 않으면 서버가 뜨지 않아요.
+
+`DEV_LOGIN_KEY`를 넣으면 개발 로그인은 `userKey`가 그 값(seed01 회원)이거나 `<값>.<회원>`일 때만 받아요. 비워 두면 누구나 쓸 수 있어요.
 
 ### 테스트
 

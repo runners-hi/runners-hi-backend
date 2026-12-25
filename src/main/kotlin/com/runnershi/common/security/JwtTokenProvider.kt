@@ -16,9 +16,8 @@ import javax.crypto.SecretKey
 class JwtTokenProvider(
     private val jwtProperties: JwtProperties
 ) {
-    private val secretKey: SecretKey by lazy {
-        Keys.hmacShaKeyFor(jwtProperties.secret.toByteArray())
-    }
+    // 시작할 때 만든다. JWT_SECRET 이 없거나 짧으면 서버가 뜨지 않는다.
+    private val secretKey: SecretKey = Keys.hmacShaKeyFor(jwtProperties.secret.toByteArray())
 
     companion object {
         const val TOKEN_TYPE_ACCESS = "ACCESS"

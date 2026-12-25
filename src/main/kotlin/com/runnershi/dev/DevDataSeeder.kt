@@ -18,7 +18,7 @@ import java.time.LocalDateTime
  * 새 계정으로 로그인해도 모든 화면에 내용이 보이게 한다. 상용(prod)에는 만들어지지 않는다.
  */
 @Component
-@Profile("dev")
+@Profile("dev & !prod")
 class DevDataSeeder(
     private val runningRecordRepository: RunningRecordRepository,
     private val runningRecordService: RunningRecordService,

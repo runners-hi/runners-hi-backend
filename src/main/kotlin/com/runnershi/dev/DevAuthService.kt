@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional
 import java.time.LocalDateTime
 
 @Service
-@Profile("dev")
+@Profile("dev & !prod")
 class DevAuthService(
     private val userRepository: UserRepository,
     private val jwtTokenProvider: JwtTokenProvider,

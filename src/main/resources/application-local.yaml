@@ -23,3 +23,7 @@ logging:
     com.zaxxer.hikari: WARN                 # DB 커넥션 풀
   pattern:
     console: "%d{HH:mm:ss} %clr(%-5level) %cyan([%logger{20}]) : %msg%n"
+
+jwt:
+  # 로컬에서만 쓰는 값. 다른 환경은 JWT_SECRET 이 없으면 서버가 뜨지 않는다
+  secret: ${JWT_SECRET:default-secret-key-for-development-only-change-in-production}
